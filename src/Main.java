@@ -1,4 +1,12 @@
 public class Main {
+
+    static void change() {
+        System.out.println("Hello");
+    }
+
+    static void change(int a, int b) {
+        System.out.println("a: " + a + " b: " + b);
+    }
     public static void main(String[] args) {
         int age = 22;
         System.out.printf("Hello world! My age is: %d", age);
@@ -22,5 +30,13 @@ public class Main {
         };
 
         System.out.println(result1);
+
+        String s1 = "Ja";
+        String s2 = s1 + "va";
+
+        System.out.println(s2);
+
+        change();
+        change(5, 6);
     }
 }
