@@ -1,29 +1,19 @@
 package StudentManagementSystem.Model;//StudentManagementSystem.StudentManagementSystem.Model.Student Management System
 
-public class Student {
+public class Student extends Person{
     //Instance Variable
-    //using 4 details for now
-    private String name;
-    private int age;
+    //using 4 details for now where 2 details is in person abstract class
     private final int id;
     private String course;
 
     //Constructor
     public Student(int id, String name, int age, String course) {
+        super(name, age);
         this.id = id;
-        this.name = name;
-        this.age = age;
         this.course = course;
     }
 
     //Getter
-    public String getName() {
-        return name;
-    }
-
-    public int getAge() {
-        return age;
-    }
 
     public int getId() {
         return id;
@@ -35,21 +25,6 @@ public class Student {
 
     //Setter
     //I used for updating only the necessary details that user wants to update
-    public void setName(String name) {
-        //If name is blank
-        if(name == null || name.isBlank()) {
-            throw new IllegalArgumentException("Name shouldn't be blank!");
-        }
-
-        this.name = name.strip();
-    }
-    public void setAge(int age) {
-        //if age is less than 0
-        if(age <= 0) {
-            throw new IllegalArgumentException("Age must be greater than 0");
-        }
-        this.age = age;
-    }
     public void setCourse(String course) {
         //If course is blank
         if(course == null || course.isBlank()) {
@@ -66,13 +41,17 @@ public class Student {
         this.course = course;
     }
 
+    @Override
+    public String role() {
+        return "Student";
+    }
+
 
     //overriding class methods toString as it can be used to display the details directly through object
     @Override
     public String toString() {
         return "Student id: " + id
-                + "\nName: " + name
-                + "\nAge: " + age
+                + "\n" + super.toString()
                 + "\nCourse: " + course;
     }
 

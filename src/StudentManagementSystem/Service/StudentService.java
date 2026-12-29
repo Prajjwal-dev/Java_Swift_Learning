@@ -6,4 +6,5 @@ public interface StudentService {
     void searchStudentById();
     void updateStudent();
     void deleteStudent();
+    void viewAllCourses();
 }

@@ -5,9 +5,7 @@ import StudentManagementSystem.Model.Student;
 import StudentManagementSystem.Repository.StudentRepository;
 
 //import java.util.ArrayList;
-import java.util.InputMismatchException;
-import java.util.List;
-import java.util.Scanner;
+import java.util.*;
 
 public class StudentServiceImpl implements StudentService{
         //ID Counter
@@ -247,6 +245,24 @@ public class StudentServiceImpl implements StudentService{
             } catch (StudentNotFoundException e) {
                 System.out.println(e.getMessage());
             }
+        }
+
+        @Override
+        public void viewAllCourses() {
+            // String.CASE_INSENSETIVE_ORDER is used to make the collection of strings in alphabetic order with no validation of uppercase and lowercase
+            //Also Using TreeSet for finding the unique courses that has been taken by students
+            Set<String> courses = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
+
+            for(Student student: repository.findAll()) {
+                courses.add(student.getCourse());
+            }
+
+            if(courses.isEmpty()) {
+                System.out.println("No course found!");
+                return;
+            }
+
+            System.out.println("Courses: " + courses);
         }
     }
 
